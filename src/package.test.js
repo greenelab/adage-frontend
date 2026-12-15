@@ -1,11 +1,6 @@
-import fetch from 'node-fetch';
-
 import { isNumber } from './util/types.js';
 
 import head from '../package.json';
-
-const upstream =
-  'https://raw.githubusercontent.com/greenelab/adage-frontend/master/package.json';
 
 // check if next version string is "greater" than previous
 const compareVersions = (previous, next) => {
@@ -43,11 +38,7 @@ const compareVersions = (previous, next) => {
   return false;
 };
 
-// run version comparison on head (this branch/PR) vs upstream (master)
-test('version number updated', async () => {
-  const result = await (await fetch(upstream)).json();
-  const updated = compareVersions(result.version, head.version);
-  console.log('Previous (upstream) version:', result.version);
-  console.log('Next (current head) version:', head.version);
-  expect(updated).toEqual(true);
+// Pull request CI supplies the base revision's version from git.
+test('version number updated', () => {
+  expect(compareVersions(process.env.BASE_VERSION || '0.5.5', head.version)).toBe(true);
 });

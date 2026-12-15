@@ -1,14 +1,14 @@
 // https://stdlib.io/docs/api/v0.0.90/@stdlib/stats/iter/mean
-import array2iterator from '@stdlib/array/to-iterator';
+import array2iterator from '@stdlib/array-to-iterator';
 
 // https://stdlib.io/docs/api/v0.0.90/@stdlib/stats/iter/mean
-import itermean from '@stdlib/stats/iter/mean';
+import itermean from '@stdlib/stats-iter-mean';
 
 // https://stdlib.io/docs/api/v0.0.90/@stdlib/stats/base/dists/hypergeometric/cdf
-import cdf from '@stdlib/stats/base/dists/hypergeometric/cdf';
+import cdf from '@stdlib/stats-base-dists-hypergeometric-cdf';
 
 // https://stdlib.io/docs/api/v0.0.90/@stdlib/stats/ttest2
-import ttest2 from '@stdlib/stats/ttest2';
+import ttest2 from '@stdlib/stats-ttest2';
 
 // https://github.com/greenelab/hclust
 import { clusterData as hclust } from '@greenelab/hclust';

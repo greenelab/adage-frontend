@@ -8,7 +8,6 @@ import { applyMiddleware } from 'redux';
 import { Provider } from 'react-redux';
 import thunk from 'redux-thunk';
 import sequenceAction from 'redux-sequence-action';
-import { createLogger } from 'redux-logger';
 
 import Controllers from './controllers';
 import Tooltip from './components/tooltip';
@@ -28,32 +27,12 @@ import { basename } from './reducers/url';
 import { history } from './reducers/url';
 import { querySync } from './reducers/url';
 
-import packageJson from './../package.json';
-
-import './util/debug';
-
 import './app.css';
-
-// log some important overall things for the app
-console.groupCollapsed('Package.json');
-console.log(packageJson);
-console.groupEnd();
-console.groupCollapsed('Environment variables');
-console.log(process.env);
-console.log({ basename });
-console.groupEnd();
-
-// redux logger
-const logger = createLogger({
-  collapsed: true,
-  timestamp: false,
-  titleFormatter: ({ type = '' }) => type
-});
 
 // redux store
 const store = createStore(
   reducer,
-  compose(querySync, applyMiddleware(sequenceAction, thunk, logger))
+  compose(querySync, applyMiddleware(sequenceAction, thunk))
 );
 
 // entry point to the app

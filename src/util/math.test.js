@@ -320,7 +320,12 @@ test('calculate volcano signatures', () => {
       diamondGroup: [11, 12, 15],
       spadeGroup: [13, 14]
     })
-  ).toStrictEqual(volcanoSignatures);
+  ).toStrictEqual(volcanoSignatures.map(row => ({
+    ...row,
+    // The maintained t-test implementation differs at floating-point precision.
+    pValue: expect.closeTo(row.pValue, 10),
+    pValueTrans: expect.closeTo(row.pValueTrans, 10)
+  })));
 });
 
 test('calculate enriched gene sets', () => {

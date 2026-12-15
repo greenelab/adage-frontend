@@ -1,14 +1,11 @@
 {
   "name": "adage-frontend",
-  "version": "0.5.5",
+  "version": "0.5.6",
   "dependencies": {
     "@greenelab/hclust": "^0.0.1",
-    "@sentry/react": "^6.2.1",
-    "@sentry/tracing": "^6.2.1",
-    "@stdlib/stdlib": "0.0.91",
-    "d3": "^6.5.0",
+    "d3": "7.9.2",
     "history": "4.10.0",
-    "immer": "^8.0.1",
+    "immer": "11.2.14",
     "intersection-observer": "^0.12.0",
     "multtest": "^0.1.7",
     "object-sizeof": "^1.6.1",
@@ -17,35 +14,48 @@
     "react": "^17.0.1",
     "react-dom": "^17.0.1",
     "react-intersection-observer": "^8.31.0",
-    "react-linkify": "^1.0.0-alpha",
     "react-redux": "^7.2.2",
     "react-router-dom": "^5.2.0",
-    "react-scripts": "^4.0.3",
     "redux": "^4.0.5",
     "redux-actions": "^2.6.5",
-    "redux-logger": "^3.0.6",
     "redux-query-sync": "^0.1.10",
     "redux-sequence-action": "^0.2.1",
     "redux-thunk": "^2.3.0",
     "unescape": "^1.0.1",
     "use-debounce": "^5.2.1",
-    "workerize-loader": "^1.3.0"
+    "@stdlib/array-to-iterator": "0.2.3",
+    "@stdlib/stats-iter-mean": "0.2.3",
+    "@stdlib/stats-base-dists-hypergeometric-cdf": "0.2.1",
+    "@stdlib/stats-ttest2": "0.2.3",
+    "comlink": "4.4.2",
+    "linkify-it": "6.1.2"
   },
   "scripts": {
-    "start": "react-scripts start",
-    "build": "bash ./scripts/build.sh",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject",
-    "fresh": "rm -rf node_modules yarn.lock && yarn cache clean && yarn install"
+    "start": "rsbuild dev --host 127.0.0.1",
+    "build": "rsbuild build",
+    "test": "jest --runInBand"
   },
   "browserslist": [
     ">0.2%",
     "not dead"
   ],
   "devDependencies": {
-    "@testing-library/jest-dom": "^5.11.9",
-    "@testing-library/react": "^11.2.5",
-    "node-fetch": "^2.6.1",
-    "rewire": "^5.0.0"
+    "@rsbuild/core": "2.3.10",
+    "@rsbuild/plugin-react": "2.1.1",
+    "@rsbuild/plugin-svgr": "2.0.7",
+    "jest": "30.5.2",
+    "jest-environment-jsdom": "30.5.2",
+    "@swc/core": "1.16.30",
+    "@swc/jest": "0.2.39",
+    "@testing-library/jest-dom": "8.0.0",
+    "@testing-library/react": "^12.1.5"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "overrides": {
+    "css-what": "8.1.0",
+    "glob": "15.0.5",
+    "minimatch": "11.0.13"
   }
 }

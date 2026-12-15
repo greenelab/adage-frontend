@@ -24,3 +24,13 @@ test('details component', () => {
   expect(element).toHaveTextContent('-');
   expect(element).toHaveTextContent('5');
 });
+
+test('details link only to web addresses and omit the referring page', () => {
+  const { container } = render(
+    <Details data={{ message: 'https://example.org/reference and test@example.org' }} />
+  );
+  const links = container.querySelectorAll('a');
+  expect(links).toHaveLength(1);
+  expect(links[0]).toHaveAttribute('href', 'https://example.org/reference');
+  expect(links[0]).toHaveAttribute('rel', 'noreferrer');
+});
