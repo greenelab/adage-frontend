@@ -11,7 +11,7 @@ import { actionStatuses } from '../actions/fetch';
 import { makeMapDispatchToProps } from './util';
 
 // eslint-disable-next-line
-import worker from 'workerize-loader!../util/math';
+import worker from '../util/worker';
 
 // dispatch new actions in response to redux state changes
 let SampleController = ({

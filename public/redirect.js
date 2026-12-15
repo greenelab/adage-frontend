@@ -1,14 +1,11 @@
-// based on https://github.com/rafrex/spa-github-pages/blob/gh-pages/index.html
-
-// this script requires the app be hosted at root level
-// eg. greenelab.github.io/adage-frontend will not work properly
-
-const { search, href: oldUrl } = window.location;
-
-const path = new URLSearchParams(search).get('path') || '';
-const newUrl = decodeURIComponent(path);
-
-console.log({ oldUrl, newUrl });
-
-if (newUrl)
-  window.history.replaceState(null, null, newUrl);
+// Restore a same-origin route encoded once by 404.html.
+const path = new URLSearchParams(window.location.search).get('path');
+if (path && path.startsWith('/')) {
+  try {
+    const route = new URL(path, window.location.origin);
+    if (route.origin === window.location.origin)
+      window.history.replaceState(null, '', route.href);
+  } catch {
+    // Invalid route. Keep the home page.
+  }
+}

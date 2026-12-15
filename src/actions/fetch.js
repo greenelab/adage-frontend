@@ -44,13 +44,7 @@ export const createFetchAction = (type, urlFunction) => (props = {}) => async (
   // update the status of the action
   const setStatus = (status) => {
     // only actually dispatch action if it is still the latest of its type
-    if (isStaleAction({ cancelType, actionId })) {
-      console.groupCollapsed('stale action canceled');
-      console.log('cancelType', cancelType);
-      console.log('url', url);
-      console.log('props', props);
-      console.groupEnd('stale action canceled');
-    } else
+    if (!isStaleAction({ cancelType, actionId }))
       dispatch(createAction(type, null, meta)(status));
   };
 
@@ -65,7 +59,6 @@ export const createFetchAction = (type, urlFunction) => (props = {}) => async (
       setStatus(value);
   } catch (error) {
     // error response from fetch
-    console.log(error);
     setStatus(actionStatuses.ERROR);
   }
 };
@@ -148,6 +141,3 @@ const fetchJson = async (url) => {
 
   return results;
 };
-
-// debug function to clear cache
-window.clearCache = () => (cache = {});

@@ -4,16 +4,15 @@
 <!-- eg. greenelab.github.io/adage-frontend will not work properly -->
 
 <html>
+  <head><meta name="referrer" content="no-referrer" /></head>
   <body>
     <script type="text/javascript">
       // get components of url
-      const { pathname, search, href: oldUrl } = window.location;
+      const { pathname, search } = window.location;
 
       // encode url into single param and redirect to root of SPA
       const path = encodeURIComponent(pathname + search);
       const newUrl = '/?path=' + path;
-
-      console.log({ oldUrl, newUrl });
 
       // go to new url w/o tab history entry
       window.location.replace(newUrl);

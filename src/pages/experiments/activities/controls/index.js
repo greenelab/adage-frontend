@@ -17,7 +17,7 @@ import { ReactComponent as CrossIcon } from '../../../../images/cross.svg';
 import { ReactComponent as DownloadIcon } from '../../../../images/download.svg';
 
 // eslint-disable-next-line
-import worker from 'workerize-loader!../../../../util/math';
+import worker from '../../../../util/worker';
 
 import './index.css';
 
