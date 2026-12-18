@@ -4,7 +4,7 @@ import { createFetchAction } from './fetch';
 import { urlSignatureList } from '../backend/signatures';
 import { urlSignatureParticipations } from '../backend/signatures';
 import { urlSignatureActivities } from '../backend/signatures';
-import { urlPickledGenes } from '../backend/signatures';
+import { urlGeneSets } from '../backend/signatures';
 
 // actions related to the "signature" sub-object of the state
 
@@ -32,10 +32,10 @@ export const getSignatureActivities = createFetchAction(
   urlSignatureActivities
 );
 
-// get pickled gene sets given organism taxon id
-export const getPickledGenes = createFetchAction(
-  'GET_PICKLED_GENES',
-  urlPickledGenes
+// get gene sets from MyGeneSet by organism taxonomy ID
+export const getGeneSets = createFetchAction(
+  'GET_GENE_SETS',
+  urlGeneSets
 );
 
 // calculate enriched gene sets and set them

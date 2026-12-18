@@ -21,8 +21,8 @@ const typeCheck = (draft) => {
     draft.participations = actionStatuses.EMPTY;
   if (!isString(draft.activities) && !isArray(draft.activities))
     draft.activities = actionStatuses.EMPTY;
-  if (!isString(draft.pickledGenes) && !isObject(draft.pickledGenes))
-    draft.pickledGenes = actionStatuses.EMPTY;
+  if (!isString(draft.geneSetIndex) && !isObject(draft.geneSetIndex))
+    draft.geneSetIndex = actionStatuses.EMPTY;
   if (!isString(draft.enrichedGenes) && !isArray(draft.enrichedGenes))
     draft.enrichedGenes = actionStatuses.EMPTY;
 };
@@ -75,9 +75,9 @@ const reducer = produce((draft, type, payload, meta) => {
       break;
     }
 
-    case 'GET_PICKLED_GENES': {
+    case 'GET_GENE_SETS': {
       if (isArray(payload)) {
-        // transform mygeneset.info schema into old tribe schema
+        // Index MyGeneSet results by gene and set for local enrichment.
         try {
           const genes = {};
           const sets = {};
@@ -96,12 +96,12 @@ const reducer = produce((draft, type, payload, meta) => {
           for (const [gene, sets] of Object.entries(genes))
             genes[gene] = Array.from(sets);
           const bgtotal = Object.keys(genes).length;
-          draft.pickledGenes = { genes, sets, bgtotal };
+          draft.geneSetIndex = { genes, sets, bgtotal };
         } catch {
-          draft.pickledGenes = actionStatuses.ERROR;
+          draft.geneSetIndex = actionStatuses.ERROR;
         }
       } else
-        draft.pickledGenes = payload;
+        draft.geneSetIndex = payload;
       break;
     }
 
