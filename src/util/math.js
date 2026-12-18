@@ -232,7 +232,7 @@ export const calculateVolcanoSignatures = ({
 // calculate enriched gene sets
 // adapted from https://github.com/greenelab/adage-server/blob/master/interface/src/app/signature/signature.js
 export const calculateEnrichedGenes = ({
-  pickledGenes,
+  geneSetIndex,
   signatureParticipations,
   geneList
 }) => {
@@ -242,11 +242,11 @@ export const calculateEnrichedGenes = ({
     !geneList.length ||
     !isArray(signatureParticipations) ||
     !signatureParticipations.length ||
-    !isObject(pickledGenes)
+    !isObject(geneSetIndex)
   )
     return [];
 
-  const { genes, sets } = pickledGenes;
+  const { genes, sets } = geneSetIndex;
   // genes:
   // object of genes and all the sets each of them belong to by set id
   // sets:

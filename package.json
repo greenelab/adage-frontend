@@ -1,6 +1,6 @@
 {
   "name": "adage-frontend",
-  "version": "0.5.6",
+  "version": "0.5.7",
   "dependencies": {
     "@greenelab/hclust": "^0.0.1",
     "d3": "7.9.2",

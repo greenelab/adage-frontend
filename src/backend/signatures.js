@@ -46,13 +46,13 @@ export const urlSignatureActivities = ({
   return url;
 };
 
-export const urlPickledGenes = (taxonomyId) => {
+export const urlGeneSets = (taxonomyId) => {
   const params = new URLSearchParams();
   if (taxonomyId)
     params.set('species', taxonomyId);
   params.set('fields', 'all');
-  params.set("always_list", "genes")
-  
+  params.set('always_list', 'genes');
+
   const url = 'https://mygeneset.info/v1/query?' + params.toString();
   return url;
 };
