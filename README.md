@@ -29,6 +29,11 @@ lookup and a worker calculation in staging. The supported public site is served
 at the domain root. The API must allow that origin. For local testing use a
 local backend with the matching development origin in cors_allowed_origins.
 
-Queries still go to the ADAGE API and MyGeneSet. Anyone receiving a shared
-link can see the selections encoded in it. Keep sensitive inputs out of URLs.
+The client queries the ADAGE API for model and gene data. For enrichment,
+the browser requests gene sets from `https://mygeneset.info/v1/query` using
+the organism taxonomy ID. The enrichment calculation runs locally. This
+request does not include the user's gene list or selected signature.
+
+Anyone receiving a shared link can see the selections encoded in it.
+Keep sensitive inputs out of URLs.
 The build has no analytics, session recording or browser error reporting.
