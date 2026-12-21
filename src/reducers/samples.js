@@ -1,4 +1,4 @@
-import produce from 'immer';
+import { produce } from 'immer';
 
 import { isString } from '../util/types';
 import { isArray } from '../util/types';

@@ -1,4 +1,4 @@
-import produce from 'immer';
+import { produce } from 'immer';
 
 import { actionStatuses } from '../actions/fetch';
 import { isEmpty } from '../util/types';
