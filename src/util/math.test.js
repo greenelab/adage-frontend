@@ -14,7 +14,7 @@ import signatureList from '../dummy-data/signature-list.json';
 import activities from '../dummy-data/activities.json';
 import enrichedSignatures from '../dummy-data/enriched-signatures.json';
 import volcanoSignatures from '../dummy-data/volcano-signatures.json';
-import pickledGenes from '../dummy-data/pickled-genesets.json';
+import geneSetIndex from '../dummy-data/gene-set-index.json';
 import signatureParticipations from '../dummy-data/signature-participations.json';
 import enrichedGenes from '../dummy-data/enriched-genes.json';
 
@@ -337,7 +337,7 @@ test('calculate enriched gene sets', () => {
 
   expect(
     calculateEnrichedGenes({
-      pickledGenes: 'LOADING',
+      geneSetIndex: 'LOADING',
       signatureParticipations: [],
       geneList: 'LOADING'
     })
@@ -345,7 +345,7 @@ test('calculate enriched gene sets', () => {
 
   expect(
     calculateEnrichedGenes({
-      pickledGenes: [],
+      geneSetIndex: [],
       signatureParticipations: [],
       geneList: []
     })
@@ -353,7 +353,7 @@ test('calculate enriched gene sets', () => {
 
   expect(
     calculateEnrichedGenes({
-      pickledGenes,
+      geneSetIndex,
       signatureParticipations,
       geneList
     }).map((set) => ({

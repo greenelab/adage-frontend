@@ -5,7 +5,7 @@ import { connect } from 'react-redux';
 import { getSignatureList } from '../actions/signatures';
 import { getSignatureParticipations } from '../actions/signatures';
 import { getSignatureActivities } from '../actions/signatures';
-import { getPickledGenes } from '../actions/signatures';
+import { getGeneSets } from '../actions/signatures';
 import { setEnrichedGenes } from '../actions/signatures';
 import { isArray } from '../util/types';
 import { isObject } from '../util/types';
@@ -22,11 +22,11 @@ let SignatureController = ({
   selectedOrganism,
   selectedSignature,
   signatureParticipations,
-  pickledGenes,
+  geneSetIndex,
   getSignatureList,
   getSignatureParticipations,
   getSignatureActivities,
-  getPickledGenes,
+  getGeneSets,
   setEnrichedGenes
 }) => {
   // when selected model changes
@@ -67,14 +67,14 @@ let SignatureController = ({
   }, [selectedModel.id, selectedSignature.id, getSignatureActivities]);
 
   // when selected organism changes
-  // get pickled genes
+  // get gene sets for the selected organism
   useEffect(() => {
     // if we don't have all we need, don't even dispatch action
     if (!selectedOrganism.taxonomyId)
       return;
 
-    getPickledGenes(selectedOrganism.taxonomyId);
-  }, [selectedOrganism.taxonomyId, getPickledGenes]);
+    getGeneSets(selectedOrganism.taxonomyId);
+  }, [selectedOrganism.taxonomyId, getGeneSets]);
 
   // when full gene or signature lists load, or selected genes change
   // recompute enriched gene sets
@@ -85,7 +85,7 @@ let SignatureController = ({
       !geneList.length ||
       !isArray(signatureParticipations) ||
       !signatureParticipations.length ||
-      !isObject(pickledGenes)
+      !isObject(geneSetIndex)
     )
       return;
 
@@ -95,12 +95,12 @@ let SignatureController = ({
         await worker().calculateEnrichedGenes({
           geneList,
           signatureParticipations,
-          pickledGenes
+          geneSetIndex
         })
       );
     };
     calculate();
-  }, [geneList, signatureParticipations, pickledGenes, setEnrichedGenes]);
+  }, [geneList, signatureParticipations, geneSetIndex, setEnrichedGenes]);
 
   return <></>;
 };
@@ -111,14 +111,14 @@ const mapStateToProps = (state) => ({
   selectedOrganism: state.organisms.selected,
   selectedSignature: state.signatures.selected,
   signatureParticipations: state.signatures.participations,
-  pickledGenes: state.signatures.pickledGenes
+  geneSetIndex: state.signatures.geneSetIndex
 });
 
 const mapDispatchToProps = makeMapDispatchToProps({
   getSignatureList,
   getSignatureParticipations,
   getSignatureActivities,
-  getPickledGenes,
+  getGeneSets,
   setEnrichedGenes
 });
 
